@@ -1,4 +1,4 @@
-package menu.view
+package menu.view.output
 
 object OutputConstant {
 
@@ -12,7 +12,7 @@ object OutputConstant {
 
     const val COACH_HATE_MENU_PROMPT = "(이)가 못 먹는 메뉴를 입력해 주세요."
 
-    const val DAYS_DIVISION = "[ 구분 | 월요일 | 화요일 | 수요일 | 목요일 | 금요일 ]"
+    const val DAYS_HEADER = "[ 구분 | 월요일 | 화요일 | 수요일 | 목요일 | 금요일 ]"
 
     const val PREFIX = "["
 

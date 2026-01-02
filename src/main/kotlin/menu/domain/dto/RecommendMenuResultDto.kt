@@ -1,6 +1,6 @@
-package menu.domain
+package menu.domain.dto
 
 data class RecommendMenuResultDto(
     val categories: List<String>,
-    val coaches: List<List<String>>
+    val coachMenus: List<CoachMenus>
 )

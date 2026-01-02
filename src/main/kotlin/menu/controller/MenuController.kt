@@ -3,7 +3,7 @@ package menu.controller
 import menu.domain.CategoryRecommendGenerator
 import menu.domain.Coach
 import menu.domain.RandomNumberGenerator
-import menu.domain.RecommendMenuResultDto
+import menu.domain.dto.RecommendMenuResultDto
 import menu.service.MenuService
 import menu.util.CoachNamesParser
 import menu.util.HateFoodsParser
@@ -24,7 +24,7 @@ class MenuController(
         val coaches: List<Coach> = coachNames.map { it ->
             outputView.printCoachHateMenuPrompt(it)
             val foods: List<String> = validHateFoods()
-            Coach(it, foods, mutableListOf())
+            Coach(it, foods)
         }
 
         val menuService: MenuService = MenuService(coaches, CategoryRecommendGenerator(RandomNumberGenerator))
@@ -35,7 +35,7 @@ class MenuController(
 
     }
 
-    fun validCoachName(): List<String> {
+    private fun validCoachName(): List<String> {
         while (true) {
             try {
                 val inputCoachNames: String = inputView.read()
@@ -46,7 +46,7 @@ class MenuController(
         }
     }
 
-    fun validHateFoods(): List<String> {
+    private fun validHateFoods(): List<String> {
         while (true) {
             try {
                 val inputFoodNames: String = inputView.read()

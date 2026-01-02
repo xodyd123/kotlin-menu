@@ -1,7 +1,6 @@
 package menu.view.output
 
-import menu.domain.RecommendMenuResultDto
-import menu.view.OutputConstant
+import menu.domain.dto.RecommendMenuResultDto
 
 object OutputView {
 
@@ -9,25 +8,31 @@ object OutputView {
         println(OutputConstant.LUNCH_MENU_RECOMMEND_START)
     }
 
-    fun printLunchMenuRecommend() {
+    private fun printLunchMenuRecommend() {
         println(OutputConstant.LUNCH_MENU_RECOMMEND_RESULT)
+    }
+
+    private fun row(cells: List<String>): String {
+        return OutputConstant.PREFIX + cells.joinToString("|") { " $it " } + OutputConstant.POSTFIX
     }
 
     fun printLunchMenuResult(recommendMenuResultDto: RecommendMenuResultDto) {
         printLunchMenuRecommend()
-        println(OutputConstant.DAYS_DIVISION)
-        var categories: String =
-            OutputConstant.PREFIX + recommendMenuResultDto.categories.joinToString("|") { " $it " } + OutputConstant.POSTFIX
-        val joinToString: String = recommendMenuResultDto.coaches.joinToString("\n") { it ->
-            OutputConstant.PREFIX + it.joinToString(separator = "|") { " $it " } + OutputConstant.POSTFIX
+        println(OutputConstant.DAYS_HEADER)
+
+        val categoryRow = row(listOf("카테고리") + recommendMenuResultDto.categories)
+
+        val coachRows = recommendMenuResultDto.coachMenus.joinToString("\n") { coach ->
+            row(listOf(coach.coachName) + coach.menus)
         }
-        println(categories)
-        println(joinToString)
+
+        println(categoryRow)
+        println(coachRows)
 
         printLunchMenuCompleteMessage()
     }
 
-    fun printLunchMenuCompleteMessage() {
+    private fun printLunchMenuCompleteMessage() {
         println()
         println(OutputConstant.LUNCH_MENU_COMPLETE_)
     }

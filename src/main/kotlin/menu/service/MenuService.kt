@@ -2,31 +2,27 @@ package menu.service
 
 import menu.domain.CategoryRecommendGenerator
 import menu.domain.Coach
-import menu.domain.Food
-import menu.domain.RecommendMenuResultDto
+import menu.domain.dto.CoachMenus
+import menu.domain.dto.RecommendMenuResultDto
 
 class MenuService(
     private val coaches: List<Coach>,
     private val categoryRecommendGenerator: CategoryRecommendGenerator
 ) {
-    fun menuRecommend(): RecommendMenuResultDto {
-        val categoryDto = mutableListOf<String>("카테고리")
-        repeat(5) {
-            val categories: Food = categoryRecommendGenerator.recommendCategories()
-            coaches.forEach { coach -> coach.recommend(categories) }
-            categoryDto.add(categories.category)
-        }
-
-        val coachMenus = mutableListOf<List<String>>()
-        coaches.forEach { coach -> coachMenus.add(resultListDto(coach)) }
-        return RecommendMenuResultDto(categoryDto, coachMenus)
+    companion object {
+        private const val DAYS = 5
     }
 
-    private fun resultListDto(coach: Coach): List<String> {
-        val list = mutableListOf<String>()
-        list.add(coach.name)
-        coach.recommendMenu.forEach { it -> list.add(it) }
-        return list
+    fun menuRecommend(): RecommendMenuResultDto {
+        val categoryDto = mutableListOf<String>()
+        repeat(DAYS) {
+            val category = categoryRecommendGenerator.recommendCategories()
+            coaches.forEach { coach -> coach.recommend(category) }
+            categoryDto.add(category.displayName)
+        }
+
+        val coachMenus: List<CoachMenus> = coaches.map { coach -> CoachMenus(coach.name, coach.recommendMenu) }
+        return RecommendMenuResultDto(categoryDto, coachMenus)
     }
 
 }
